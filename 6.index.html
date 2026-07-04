@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Perfil de Identificação - Analu</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Nunito para um visual amigável e arredondado -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fcf9fc;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Fundo delicado com gradiente suave */
+        .bg-app {
+            background: linear-gradient(135deg, #fff0f5 0%, #f3e8ff 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Elementos decorativos no fundo */
+        .decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Efeito de Vidro (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .glass-card-emergency {
+            background: rgba(255, 235, 238, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 205, 210, 0.8);
+            box-shadow: 0 8px 32px rgba(229, 57, 53, 0.1);
+            border-radius: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Animações suaves de entrada */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Efeito de clique nos botões estilo app nativo */
+        .app-btn {
+            transition: all 0.2s ease;
+            border-radius: 20px;
+        }
+        .app-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Pulso para botões de emergência */
+        @keyframes pulse-soft {
+            0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(229, 57, 53, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+        }
+        .emergency-btn-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+
+        /* Container que imita a tela de um celular em monitores grandes */
+        .mobile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <div class="mobile-container bg-app overflow-x-hidden">
+        
+        <!-- Decorações de fundo (Borboletas e Corações SVG) -->
+        <svg class="decoration" style="top: 5%; left: 5%; width: 40px; color: #ffb6c1;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="decoration" style="top: 15%; right: 8%; width: 30px; color: #d8b4e2;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="decoration" style="top: 40%; left: -5%; width: 60px; color: #f8c8dc;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+
+        <div class="px-5 py-8 pb-12">
+            
+            <!-- SEÇÃO 1: CABEÇALHO E FOTO (Animação 1) -->
+            <div class="flex flex-col items-center justify-center pt-4 animate-fade-in-up">
+                <div class="relative">
+                    <!-- Utilizando lh3.googleusercontent para carregar imagem do Drive direto -->
+                    <img src="https://lh3.googleusercontent.com/d/11v1447CZpIYzeotS-eRR3IWlIfpQkl0o" 
+                         alt="Foto de Analu" 
+                         class="w-44 h-44 rounded-full object-cover border-4 border-white shadow-xl z-10 relative"
+                         onerror="this.src='https://ui-avatars.com/api/?name=Analu&background=FF5FA2&color=fff&size=200&rounded=true';">
+                    <!-- Brilho/Sombra atrás da foto -->
+                    <div class="absolute inset-0 rounded-full bg-pink-300 blur-md opacity-40 -z-10 scale-110"></div>
+                </div>
+                
+                <h1 class="text-4xl font-extrabold mt-4 text-gray-800 tracking-tight">Analu</h1>
+                <p class="text-gray-500 font-medium text-lg mt-1"><i class="fa-solid fa-location-dot text-pink-400 mr-1"></i> N. S. da Glória, SE</p>
+            </div>
+
+            <!-- MENSAGEM DE ALERTA -->
+            <div class="mt-6 mb-6 glass-card p-4 border-l-4 border-l-pink-400 animate-fade-in-up delay-100">
+                <p class="text-[15px] leading-relaxed text-gray-700 font-semibold text-center">
+                    <i class="fa-solid fa-circle-exclamation text-pink-500 mr-1"></i> Se você encontrou Analu ou ela precisa de ajuda, entre em contato <span class="text-pink-600 font-bold">imediatamente</span> com os responsáveis abaixo.
+                </p>
+            </div>
+
+            <!-- SEÇÃO 2: CONTATOS DOS PAIS -->
+            <div class="glass-card p-5 mb-6 animate-fade-in-up delay-200">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fa-solid fa-heart text-pink-400 mr-2"></i> Contatos dos Pais
+                </h2>
+
+                <!-- Mãe: Dani -->
+                <div class="mb-5">
+                    <p class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2 ml-1">Mãe: Dani</p>
+                    <a href="tel:+5579998507692" class="app-btn flex items-center bg-[#FF5FA2] text-white p-4 mb-3 shadow-md shadow-pink-200">
+                        <div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                            <i class="fa-solid fa-phone text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-lg leading-tight">Ligar para Dani</p>
+                            <p class="text-xs text-white/90">(79) 99850-7692</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right opacity-70"></i>
+                    </a>
+                    
+                    <a href="https://api.whatsapp.com/send?phone=5579998507692" target="_blank" class="app-btn flex items-center bg-[#25D366] text-white p-4 mb-3 shadow-md shadow-green-200">
+                        <div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-lg leading-tight">WhatsApp Dani</p>
+                            <p class="text-xs text-white/90">Mensagem rápida</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right opacity-70"></i>
+                    </a>
+
+                    <a href="https://instagram.com/_danidanttas" target="_blank" class="app-btn flex items-center text-white p-4 mb-2 shadow-md" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
+                        <div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                            <i class="fa-brands fa-instagram text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-lg leading-tight">Instagram da Dani</p>
+                            <p class="text-xs text-white/90">@_danidanttas</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square opacity-70 text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Linha Divisória -->
+                <div class="w-full h-px bg-gray-200 my-5"></div>
+
+                <!-- Pai: Artur -->
+                <div>
+                    <p class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2 ml-1">Pai: Artur</p>
+                    <a href="tel:+5579999927101" class="app-btn flex items-center bg-[#9B6DFF] text-white p-4 mb-3 shadow-md shadow-purple-200">
+                        <div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                            <i class="fa-solid fa-phone text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-lg leading-tight">Ligar para Artur</p>
+                            <p class="text-xs text-white/90">(79) 99992-7101</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right opacity-70"></i>
+                    </a>
+                    
+                    <a href="https://api.whatsapp.com/send?phone=5579999927101" target="_blank" class="app-btn flex items-center bg-[#25D366] text-white p-4 shadow-md shadow-green-200">
+                        <div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-lg leading-tight">WhatsApp Artur</p>
+                            <p class="text-xs text-white/90">Mensagem rápida</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right opacity-70"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: EMERGÊNCIA (MÁXIMO DESTAQUE) -->
+            <div class="glass-card-emergency p-5 mb-6 animate-fade-in-up delay-300">
+                <h2 class="text-xl font-black text-[#C62828] mb-4 flex items-center justify-center">
+                    <i class="fa-solid fa-triangle-exclamation text-2xl mr-2"></i> EM CASO DE EMERGÊNCIA
+                </h2>
+                
+                <p class="text-center text-sm text-red-800 mb-5 font-medium">Autoridades e resgate. Toque nos botões para acionar imediatamente.</p>
+
+                <!-- PM -->
+                <a href="tel:190" class="app-btn flex items-center bg-[#E53935] text-white p-4 mb-3 shadow-lg shadow-red-200 emergency-btn-pulse">
+                    <div class="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-xl leading-tight">Polícia Militar</p>
+                        <p class="text-sm font-semibold text-white/90">Toque para ligar</p>
+                    </div>
+                    <div class="text-2xl font-black tracking-wider">190</div>
+                </a>
+
+                <!-- SAMU -->
+                <a href="tel:192" class="app-btn flex items-center bg-[#C62828] text-white p-4 mb-3 shadow-lg shadow-red-300">
+                    <div class="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-truck-medical text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-xl leading-tight">SAMU</p>
+                        <p class="text-sm font-semibold text-white/90">Toque para ligar</p>
+                    </div>
+                    <div class="text-2xl font-black tracking-wider">192</div>
+                </a>
+
+                <!-- Bombeiros -->
+                <a href="tel:193" class="app-btn flex items-center bg-[#F57C00] text-white p-4 mb-3 shadow-lg shadow-orange-200">
+                    <div class="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-fire-extinguisher text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-xl leading-tight">Bombeiros</p>
+                        <p class="text-sm font-semibold text-white/90">Toque para ligar</p>
+                    </div>
+                    <div class="text-2xl font-black tracking-wider">193</div>
+                </a>
+
+                <!-- Polícia Civil -->
+                <a href="tel:197" class="app-btn flex items-center bg-[#1565C0] text-white p-4 mb-3 shadow-lg shadow-blue-200">
+                    <div class="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-building-shield text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-xl leading-tight">Polícia Civil</p>
+                        <p class="text-sm font-semibold text-white/90">Toque para ligar</p>
+                    </div>
+                    <div class="text-2xl font-black tracking-wider">197</div>
+                </a>
+
+                <!-- Direitos Humanos -->
+                <a href="tel:100" class="app-btn flex items-center bg-[#6A1B9A] text-white p-4 shadow-lg shadow-purple-200">
+                    <div class="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-xl leading-tight">Direitos Humanos</p>
+                        <p class="text-sm font-semibold text-white/90">Toque para ligar</p>
+                    </div>
+                    <div class="text-2xl font-black tracking-wider">100</div>
+                </a>
+            </div>
+
+            <!-- SEÇÃO 4: SOBRE ANALU -->
+            <div class="glass-card p-6 mb-6 animate-fade-in-up delay-400 text-center">
+                <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-star text-pink-400 text-xl"></i>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800 mb-3">Sobre Analu</h2>
+                <p class="text-gray-600 text-[15px] leading-relaxed">
+                    "Olá! Eu sou Analu. Sou uma menina muito meiga, linda, carismática e cheia de alegria. Meus papais são Dani e Artur. Cuidam de mim com muito amor e dedicação. Moramos em Nossa Senhora da Glória, em Sergipe, e gosto de brincar, sorrir e encantar a todos com minha doçura por onde passo."
+                </p>
+            </div>
+
+            <!-- RODAPÉ -->
+            <footer class="text-center px-4 mt-10 mb-4 animate-fade-in-up delay-400 opacity-80">
+                <i class="fa-solid fa-shield-cat text-3xl text-gray-300 mb-3 block"></i>
+                <p class="text-xs text-gray-500 leading-relaxed font-semibold">
+                    Esta Tag NFC foi criada para auxiliar na proteção e identificação de Analu em situações de necessidade.
+                </p>
+                <p class="text-xs text-gray-500 mt-2 font-bold">
+                    Se você chegou até esta página, muito obrigado por sua gentileza em ajudar. <span class="text-red-500 text-sm">❤️</span>
+                </p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Script leve apenas para log de inicialização e prevenção de zoom default (opcional) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('App NFC Analu carregado com sucesso.');
+            // Oculta a barra de endereço em alguns navegadores mobile (se possível)
+            setTimeout(function() { window.scrollTo(0, 1); }, 100);
+        });
+    </script>
+</body>
+</html>
